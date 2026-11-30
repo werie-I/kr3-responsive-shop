@@ -700,3 +700,206 @@ table {
     max-width: 110px !important;
   }
 }
+
+
+/* DESKTOP HEADER REPAIR — keep mobile layout below 700px unchanged. */
+@media (min-width: 701px) {
+  .header-inner {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(14px, 1.6vw, 24px) !important;
+    min-width: 0 !important;
+  }
+
+  .header-inner > .logo {
+    display: inline-flex !important;
+    flex: 0 0 145px !important;
+    width: 145px !important;
+    min-width: 145px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    font-size: 26px !important;
+  }
+
+  .header-inner > .logo .logo-mark {
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .header-inner > .logo .logo-mark svg {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .header-inner > .logo .logo-word {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    letter-spacing: -.075em !important;
+  }
+
+  .header-inner > .logo .logo-dot {
+    display: inline !important;
+    white-space: nowrap !important;
+  }
+
+  .header .nav {
+    display: flex !important;
+    position: static !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(12px, 1.45vw, 22px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    white-space: nowrap !important;
+  }
+
+  .header .nav > a,
+  .header .nav .nav-more-toggle {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 13px !important;
+  }
+
+  /* Mobile shortcuts belong only inside the opened hamburger menu. */
+  .header .nav .mobile-menu-tools {
+    display: none !important;
+  }
+
+  .header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    margin-left: 0 !important;
+  }
+
+  .header-actions .site-search {
+    display: flex !important;
+    flex: 0 1 170px !important;
+    width: 170px !important;
+    min-width: 125px !important;
+    max-width: 170px !important;
+    height: 40px !important;
+  }
+
+  .header-actions .site-search input {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+  }
+
+  .header-actions #themeToggle {
+    display: grid !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 50% !important;
+    background: #edf0e8 !important;
+    color: var(--ink) !important;
+    place-items: center !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  .header-actions .basket-btn,
+  .header-actions .account-btn {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 44px !important;
+    height: 42px !important;
+    padding: 0 11px !important;
+    white-space: nowrap !important;
+  }
+
+  .header-actions .menu-toggle {
+    display: none !important;
+  }
+}
+
+/* At narrower laptop/tablet widths, keep every header group on one line. */
+@media (min-width: 701px) and (max-width: 1050px) {
+  .header-inner {
+    gap: 10px !important;
+  }
+  .header-inner > .logo {
+    flex-basis: 116px !important;
+    width: 116px !important;
+    min-width: 116px !important;
+    font-size: 23px !important;
+    gap: 5px !important;
+  }
+  .header-inner > .logo .logo-mark,
+  .header-inner > .logo .logo-mark svg {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .header .nav {
+    gap: 9px !important;
+  }
+  .header .nav > a,
+  .header .nav .nav-more-toggle {
+    font-size: 11px !important;
+  }
+  .header-actions {
+    gap: 5px !important;
+  }
+  .header-actions .site-search {
+    flex-basis: 120px !important;
+    width: 120px !important;
+    min-width: 105px !important;
+  }
+  .header-actions .basket-btn,
+  .header-actions .account-btn {
+    padding-inline: 8px !important;
+  }
+  .header-actions .header-action-label {
+    font-size: 10px !important;
+  }
+}
+
+/* Keep the hero's desktop two-column composition balanced. */
+@media (min-width: 701px) {
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: clamp(28px, 3vw, 44px) !important;
+  }
+  .hero-grid > * {
+    min-width: 0 !important;
+  }
+  .hero-art {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .hero-art img {
+    width: 100% !important;
+    height: clamp(420px, 39vw, 560px) !important;
+    object-fit: cover !important;
+  }
+}
