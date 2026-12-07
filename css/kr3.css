@@ -3472,3 +3472,75 @@ body.gallery-locked { overflow:hidden; }
     .delivery-info-grid { grid-template-columns: 1fr; }
     .delivery-info-card { min-height: 0; }
 }
+
+/* Delivery page — aligned editorial layout */
+.delivery-page { overflow: clip; }
+.delivery-page .delivery-hero { padding: 58px 0 52px; }
+.delivery-page .delivery-hero-inner { grid-template-columns: minmax(0,1fr) 320px; gap: clamp(28px,5vw,72px); }
+.delivery-page .delivery-hero-copy h1 { max-width: 800px; }
+.delivery-section { padding-top: 68px; padding-bottom: 72px; }
+.delivery-section-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,390px); align-items:end; gap:40px; margin-bottom:30px; }
+.delivery-section-heading h2,.delivery-band-heading h2,.delivery-faq-intro h2 { margin:12px 0 0; font-size:clamp(30px,3.8vw,46px); line-height:1.04; letter-spacing:-.06em; }
+.delivery-section-heading h2 em,.delivery-band-heading h2 em,.delivery-faq-intro h2 em { color:#819b18; font-style:normal; }
+.delivery-section-heading>p,.delivery-band-heading>p,.delivery-faq-intro>p { margin:0 0 3px; max-width:390px; color:var(--muted); line-height:1.7; font-size:14px; }
+.delivery-page .delivery-info-grid { gap:18px; }
+.delivery-page .delivery-info-card { min-height:250px; display:flex; flex-direction:column; align-items:flex-start; padding:26px !important; }
+.delivery-page .delivery-info-card h3 { font-size:21px; margin:10px 0 8px; }
+.delivery-page .delivery-info-card p { max-width:290px; font-size:13px; line-height:1.7; margin:0; }
+.delivery-card-index { margin-top:auto; padding-top:18px; color:rgba(23,34,29,.35); font-size:11px; font-weight:800; letter-spacing:.12em; }
+.delivery-page .delivery-info-card:nth-child(3) .delivery-card-index { color:rgba(255,255,255,.55); }
+.delivery-page .delivery-hint { margin-top:20px; padding:18px 22px; }
+.delivery-band { padding:66px 0 70px; background:#edf1e7; }
+.delivery-band-inner { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(36px,6vw,90px); align-items:center; }
+.delivery-band-heading h2 { max-width:440px; }
+.delivery-band-heading>p { margin-top:16px; }
+.delivery-facts { display:grid; gap:0; border-top:1px solid rgba(38,61,50,.16); }
+.delivery-fact { display:grid; grid-template-columns:42px 1fr; gap:16px; padding:19px 0; border-bottom:1px solid rgba(38,61,50,.16); }
+.delivery-fact>span { color:#819b18; font-size:11px; font-weight:900; letter-spacing:.1em; padding-top:3px; }
+.delivery-fact strong { display:block; font-size:16px; }
+.delivery-fact p { margin:5px 0 0; color:#68736b; font-size:13px; line-height:1.6; }
+.delivery-payment-section { padding-top:70px; padding-bottom:74px; }
+.delivery-payment-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.delivery-payment-card { min-height:174px; padding:22px; border:1px solid var(--line); border-radius:20px; background:var(--white); }
+.delivery-payment-symbol { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:var(--lime); color:#17221d; font-weight:900; font-size:19px; }
+.delivery-payment-card h3 { margin:17px 0 7px; font-size:17px; }
+.delivery-payment-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+.delivery-page .delivery-order-cta { margin-top:22px; }
+.delivery-faq-section { padding:68px 0 78px; background:#19271f; color:#fff; }
+.delivery-faq-layout { display:grid; grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr); gap:clamp(36px,7vw,100px); }
+.delivery-faq-intro h2 { max-width:340px; }
+.delivery-faq-intro>p { margin-top:16px; color:#c1cbc2; }
+.delivery-faq-contact { display:inline-block; margin-top:18px; color:var(--lime); font-weight:800; text-underline-offset:4px; }
+.delivery-faq-list { border-top:1px solid rgba(255,255,255,.18); }
+.delivery-faq-list details { border-bottom:1px solid rgba(255,255,255,.18); }
+.delivery-faq-list summary { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 2px; cursor:pointer; list-style:none; font-size:15px; font-weight:700; }
+.delivery-faq-list summary::-webkit-details-marker { display:none; }
+.delivery-faq-list summary span { color:var(--lime); font-size:22px; font-weight:400; transition:transform .2s ease; }
+.delivery-faq-list details[open] summary span { transform:rotate(45deg); }
+.delivery-faq-list details p { margin:0; padding:0 34px 20px 2px; color:#c1cbc2; font-size:13px; line-height:1.7; max-width:650px; }
+:root[data-theme="dark"] .delivery-band { background:#243329; }
+:root[data-theme="dark"] .delivery-fact { border-color:rgba(255,255,255,.13); }
+:root[data-theme="dark"] .delivery-fact p { color:#c1cbc2; }
+:root[data-theme="dark"] .delivery-payment-card { background:#243329; border-color:#405044; }
+:root[data-theme="dark"] .delivery-page .delivery-hint { background:var(--white); }
+@media (max-width:800px) {
+ .delivery-page .delivery-hero { padding:42px 0 38px; }
+ .delivery-page .delivery-hero-inner { grid-template-columns:1fr; gap:24px; }
+ .delivery-page .delivery-hero-note { max-width:420px; min-height:150px; }
+ .delivery-section { padding:44px 0 48px; }
+ .delivery-section-heading { grid-template-columns:1fr; gap:12px; margin-bottom:22px; }
+ .delivery-page .delivery-info-grid,.delivery-payment-grid { grid-template-columns:1fr; }
+ .delivery-page .delivery-info-card { min-height:0; }
+ .delivery-card-index { padding-top:14px; }
+ .delivery-band { padding:46px 0 48px; }
+ .delivery-band-inner,.delivery-faq-layout { grid-template-columns:1fr; gap:28px; }
+ .delivery-payment-section { padding:46px 0 50px; }
+ .delivery-faq-section { padding:48px 0 54px; }
+}
+@media (max-width:480px) {
+ .delivery-page .delivery-hero-copy h1 { font-size:clamp(38px,10vw,50px); }
+ .delivery-section-heading h2,.delivery-band-heading h2,.delivery-faq-intro h2 { font-size:32px; }
+ .delivery-page .delivery-order-cta { align-items:flex-start; flex-direction:column; gap:16px; }
+ .delivery-page .delivery-order-cta .btn { width:100%; justify-content:center; }
+ .delivery-faq-list summary { font-size:14px; }
+}
