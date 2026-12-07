@@ -3210,3 +3210,134 @@ body:has(#catalogGrid) .chat-panel {
         padding:23px;
     }
 }
+
+
+/* Product gallery, account feedback and compact notifications — extends the existing DOMA design. */
+.product-gallery { position: relative; }
+.product-gallery > img { cursor: zoom-in; }
+.product-gallery-thumbs { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.product-gallery-thumb { width:76px; height:76px; padding:3px; border:1px solid var(--line); border-radius:12px; background:var(--white); cursor:pointer; transition:border-color .2s, transform .2s; }
+.product-gallery-thumb:hover { transform:translateY(-2px); }
+.product-gallery-thumb.is-active { border:2px solid var(--green); }
+.product-gallery-thumb img { width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.product-lightbox { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:32px; background:rgba(15,22,18,.92); }
+.product-lightbox.is-open { display:flex; }
+.product-lightbox img { max-width:min(92vw,1100px); max-height:86vh; width:auto; height:auto; object-fit:contain; border-radius:16px; box-shadow:0 20px 70px rgba(0,0,0,.35); }
+.product-lightbox-close { position:absolute; top:18px; right:24px; width:46px; height:46px; border:1px solid rgba(255,255,255,.45); border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:30px; cursor:pointer; }
+body.gallery-locked { overflow:hidden; }
+.doma-toast { position:fixed; z-index:1900; right:24px; bottom:24px; max-width:min(360px,calc(100vw - 32px)); padding:14px 18px; border-radius:14px; background:var(--ink); color:#fff; box-shadow:var(--shadow); font-size:13px; line-height:1.45; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s,transform .2s,visibility .2s; pointer-events:none; }
+.doma-toast.is-visible { opacity:1; visibility:visible; transform:translateY(0); }
+.account-logout { margin-top:12px; }
+@media(max-width:700px) { .product-gallery-thumb { width:64px; height:64px; } .product-lightbox { padding:16px; } .product-lightbox-close { top:10px; right:10px; } .doma-toast { right:16px; bottom:16px; } }
+.product-detail-image.product-gallery { overflow:visible; background:transparent; }
+.product-gallery > img { display:block; width:100%; border-radius:28px; }
+.product-gallery-thumbs img { min-height:0 !important; max-height:none !important; height:100% !important; }
+
+
+/* Избранное: сердце является отдельной кнопкой карточки, а не частью ссылки на товар. */
+.product-card {
+    position: relative;
+}
+.product-card > .favorite-btn {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+}
+.favorites-status {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin:0 0 22px;
+}
+.favorites-count {
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+}
+.favorites-main-section {
+    min-height:28vh;
+    padding-bottom:32px;
+}
+.favorites-recommendations-section {
+    padding-top:42px;
+    padding-bottom:90px;
+    min-height:85vh;
+}
+.favorites-recommendations-section .section-head {
+    margin-bottom:24px;
+}
+.favorites-recommendations-section .section-head h2 {
+    font-size:clamp(28px,4vw,42px);
+    margin:8px 0;
+}
+.favorites-empty {
+    grid-column:1/-1;
+    padding:42px 24px;
+}
+.favorites-empty h2 {
+    color:var(--ink);
+    margin-bottom:8px;
+}
+.favorites-empty p {
+    margin:0 auto 18px;
+    max-width:480px;
+}
+@media(max-width:700px) {
+    .product-card > .favorite-btn {
+        right:22px;
+        top:22px;
+    }
+    .favorites-status {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .favorites-recommendations-section {
+        min-height:100vh;
+        padding-top:32px;
+    }
+}
+
+.mobile-favorites-link {
+    display:none;
+}
+@media(max-width:700px) {
+    .nav .mobile-favorites-link {
+        display:block;
+        padding:12px;
+        font-size:13px;
+        font-weight:700;
+        color:var(--ink);
+        border-radius:10px;
+    }
+    .nav .mobile-favorites-link:hover,
+    .nav .mobile-favorites-link[aria-current="page"] {
+        background:#edf0e8;
+        color:#657d13;
+    }
+}
+
+
+/* Учебный блок практического занятия №15 */
+.practice-demo__inner {
+  padding: 28px 30px;
+  border: 1px solid var(--line, #dedbd5);
+  border-radius: 12px;
+  background: var(--surface, #f8f7f4);
+}
+.practice-demo__inner h2 {
+  margin: 8px 0 14px;
+}
+.practice-demo__inner p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+.practice-demo__inner .js-message {
+  color: var(--text, #292824);
+}
+.practice-demo__inner .product-output {
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .practice-demo__inner { padding: 22px 18px; }
+}

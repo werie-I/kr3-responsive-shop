@@ -203,7 +203,8 @@
   // Favorite and account pages are grouped in the drawer menu, keeping the header clean.
   const updateFavCount = () => {
     const el = $('#favoriteCount');
-    if (el) el.textContent = favorites.length
+    if (el) el.textContent = favorites.length;
+    $$('[data-favorite-count]').forEach(node => node.textContent = favorites.length);
   };
   function favoriteButton(itemId) {
     const b = document.createElement('button');
@@ -214,17 +215,28 @@
     const selected = favorites.includes(itemId);
     b.setAttribute('aria-label', `${selected?'Удалить':'Добавить'} ${item?.name||'товар'} ${selected?'из':'в'} избранное`);
     b.setAttribute('aria-pressed', String(selected));
-    b.textContent = selected ? '♥': '♡';
+    b.textContent = selected ? '♥' : '♡';
     if (selected) b.classList.add('active');
     return b;
   }
   function decorateCards() {
     $$('.product-card').forEach(c => {
       const id = c.dataset.id || c.querySelector('[data-add]')?.dataset.add;
-      if (!id || $('.favorite-btn', c)) return;
+      if (!id) return;
       c.dataset.id = id;
-      const image = $('.product-image', c);
-      if (image) image.append(favoriteButton(id));
+      let button = $('.favorite-btn', c);
+      if (!button) {
+        button = favoriteButton(id);
+        // Heart is a sibling of the product link, not nested inside the link.
+        c.insertBefore(button, c.firstChild);
+      } else {
+        const selected = favorites.includes(id);
+        button.classList.toggle('active', selected);
+        button.textContent = selected ? '♥' : '♡';
+        button.setAttribute('aria-pressed', String(selected));
+        const item = furniture.find(x => x.id === id);
+        button.setAttribute('aria-label', `${selected?'Удалить':'Добавить'} ${item?.name||'товар'} ${selected?'из':'в'} избранное`);
+      }
     });
     updateFavCount();
   }
@@ -232,11 +244,15 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-favorite]');
     if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
     const id = b.dataset.favorite;
-    favorites = favorites.includes(id) ? favorites.filter(x => x !== id): [...favorites,
-    id];
+    favorites = favorites.includes(id)
+      ? favorites.filter(x => x !== id)
+      : [...favorites, id];
     set('domaFavorites', favorites);
     decorateCards();
+    showDomaToast(favorites.includes(id) ? 'Добавлено в избранное' : 'Удалено из избранного');
     if (document.body.dataset.page === 'favorites') renderFavorites();
   });
   // Four primary links stay visible; secondary destinations live in the furniture drawer.
@@ -251,8 +267,10 @@
     'О DOMA'],
     ['contacts.html',
     'Контакты']];
-    const secondary = [['delivery.html',
-    'Доставка и оплата']];
+    const secondary = [
+      ['favorites.html', 'Избранное'],
+      ['delivery.html', 'Доставка и оплата']
+    ];
     nav.innerHTML = '';
     primary.forEach(([href,
     label]) => {
@@ -284,6 +302,14 @@
     });
     wrap.append(trigger, menu);
     nav.append(wrap);
+
+    // A direct shortcut is visible inside the three-line mobile menu.
+    const mobileFavoritesLink = document.createElement('a');
+    mobileFavoritesLink.href = 'favorites.html';
+    mobileFavoritesLink.className = 'mobile-favorites-link';
+    mobileFavoritesLink.textContent = 'Избранное';
+    if (current === 'favorites.html') mobileFavoritesLink.setAttribute('aria-current', 'page');
+    nav.append(mobileFavoritesLink);
 
     // Mobile-only shortcuts: keep the header uncluttered while preserving access to key tools.
     const mobileTools = document.createElement('div');
@@ -578,81 +604,64 @@
   function renderFavorites() {
     const host = $('#favoritesGrid');
     if (!host) return;
-    const map = {
-      ...Object.fromEntries(furniture.map(x => [x.id,
-      x]))
-    };
-    const old = {
-      forma: {
-        name: 'Ваза Forma',
-        cat: 'Декор',
-        price: 2490,
-        img: 'https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800'
-      },
-      orbit: {
-        name: 'Лампа Orbit',
-        cat: 'Освещение',
-        price: 5990,
-        img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800'
-      },
-      soft: {
-        name: 'Плед Soft Day',
-        cat: 'Текстиль',
-        price: 3290,
-        img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800'
-      },
-      loop: {
-        name: 'Стул Loop',
-        cat: 'Мебель',
-        price: 8990,
-        img: 'https://images.unsplash.com/photo-1503602642458-232111445657?w=800'
-      },
-      daily: {
-        name: 'Чашка Daily',
-        cat: 'Кухня',
-        price: 890,
-        img: 'https://images.unsplash.com/photo-1514228742587-6b1558f3d1b0?w=800'
-      },
-      wave: {
-        name: 'Зеркало Wave',
-        cat: 'Декор',
-        price: 4190,
-        img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800'
-      },
-      cloud: {
-        name: 'Подушка Cloud',
-        cat: 'Текстиль',
-        price: 1490,
-        img: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800'
-      },
-      line: {
-        name: 'Торшер Line',
-        cat: 'Освещение',
-        price: 7490,
-        img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800'
-      }
-    };
-    const all = {
-      ...old,
-      ...map
-    };
-    host.innerHTML = favorites.map(id => all[id]).filter(Boolean).map(x => card({
-      id: Object.keys(all).find(k => all[k] === x),
-      name: x.name,
-      cat: x.cat,
-      price: x.price,
-      img: x.img,
-      alt: x.alt
-    })).join('') || '<div class="empty-state">Пока ничего нет. Нажмите ♡ на понравившемся товаре в каталоге.</div>';
+    const map = Object.fromEntries(furniture.map(item => [item.id, item]));
+    const selected = favorites.map(id => map[id]).filter(Boolean);
+    host.innerHTML = selected.length
+      ? selected.map(item => card(item)).join('')
+      : '<div class="empty-state favorites-empty"><h2>Пока ничего нет</h2><p>Нажмите на сердечко в карточке понравившегося товара — он появится здесь.</p><a class="btn btn-lime" href="catalog.html">Перейти в каталог</a></div>';
     decorateCards();
+
+    const recommendations = $('#favoritesRecommendations');
+    if (recommendations) {
+      const suggested = furniture.filter(item => !favorites.includes(item.id)).slice(0, 8);
+      recommendations.innerHTML = suggested.map(item => card(item)).join('');
+      decorateCards();
+    }
+    const count = $('#favoritesPageCount');
+    if (count) count.textContent = `${selected.length} ${selected.length === 1 ? 'товар' : selected.length < 5 ? 'товара' : 'товаров'}`;
   }
   if (document.body.dataset.page === 'favorites') renderFavorites();
   // Account form is a local demo; never claims server authentication.
   const login = $('#accountForm');
-  if (login) login.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!login.reportValidity()) return;
-    $('#accountMessage').hidden = false;
-    $('#accountMessage').textContent = 'Форма заполнена корректно. Для помощи с заказом свяжитесь с консультантом DOMA.';
-  });
+  if (login) {
+    const emailInput = $('#accountEmail');
+    const nameInput = $('#accountName');
+    const phoneInput = $('#accountPhone');
+    const message = $('#accountMessage');
+    let profile = get('domaProfile', null);
+    if (profile && emailInput) emailInput.value = profile.email || '';
+    if (profile && nameInput) nameInput.value = profile.name || '';
+    if (profile && phoneInput) phoneInput.value = profile.phone || '';
+    if (profile && message) {
+      message.hidden = false;
+      message.textContent = `Вы вошли как ${profile.email}. Это локальный демонстрационный профиль.`;
+      const logout = document.createElement('button');
+      logout.type = 'button';
+      logout.className = 'btn btn-outline account-logout';
+      logout.textContent = 'Выйти из профиля';
+      message.insertAdjacentElement('afterend', logout);
+      logout.addEventListener('click', () => {
+        localStorage.removeItem('domaProfile');
+        login.reset();
+        message.hidden = true;
+        logout.remove();
+        showDomaToast('Вы вышли из профиля');
+      });
+    }
+    login.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!login.reportValidity()) return;
+      const email = emailInput?.value.trim() || '';
+      const name = nameInput?.value.trim() || '';
+      const phone = phoneInput?.value.trim() || '';
+      // Demo only: password is validated by the browser but never stored.
+      profile = { name, phone, email, signedInAt: new Date().toISOString() };
+      set('domaProfile', profile);
+      if (message) {
+        message.hidden = false;
+        message.textContent = `Профиль ${name} сохранён на этом устройстве. Это демонстрационный вход, не серверная авторизация.`;
+      }
+      showDomaToast('Данные профиля сохранены');
+    });
+  }
 })();

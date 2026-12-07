@@ -243,12 +243,22 @@
      </p>
     </div>
    </section>
-   <section class="container feature-page">
-    <div
-  class="products-grid"
-  id="favoritesGrid"
->
+   <section class="container feature-page favorites-main-section">
+    <div class="favorites-status">
+     <span class="eyebrow">ВАША ПОДБОРКА</span>
+     <span class="favorites-count" id="favoritesPageCount">0 товаров</span>
     </div>
+    <div class="products-grid" id="favoritesGrid"></div>
+   </section>
+   <section class="container feature-page favorites-recommendations-section">
+    <div class="section-head">
+     <div>
+      <span class="eyebrow">ИДЕИ ДЛЯ ДОМА</span>
+      <h2>Может понравиться</h2>
+      <p class="muted">Ещё несколько предметов, которые могут подойти вашему интерьеру.</p>
+     </div>
+    </div>
+    <div class="products-grid" id="favoritesRecommendations"></div>
    </section>
   </main>
   <footer class="footer">
@@ -400,6 +410,7 @@
     </div>
    </div>
   </footer>
+  <div class="doma-toast" id="domaToast" role="status" aria-live="polite"></div>
   <button
   aria-label="Подняться наверх"
   class="to-top sofa-lift"
@@ -416,6 +427,11 @@
     DOMA
    </span>
   </button>
+  <script
+  defer=""
+  src="js/data.js"
+>
+  </script>
   <script
   defer=""
   src="js/main.js"

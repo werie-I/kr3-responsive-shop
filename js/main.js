@@ -207,10 +207,19 @@ function updateCartCount() {
   const el = document.getElementById('cartCount');
   if (el) el.textContent = Object.values(cart).reduce((a, b) => a + b, 0)
 }
+function showDomaToast(message) {
+  const toast = document.getElementById('domaToast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(window.domaToastTimer);
+  window.domaToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+}
 function addToCart(id) {
   if (!products[id]) return;
   cart[id] = (cart[id] || 0) + 1;
   saveCart();
+  showDomaToast(`${products[id].name} добавлен в корзину`);
   const b = document.querySelector(`[data-add="${id}"]`);
   if (b) {
     const old = b.textContent;
@@ -245,6 +254,51 @@ if (detailName) {
   800,
   1200].map(w => `${base}?auto=format&fit=crop&w=${w}&q=80 ${w}w`).join(', ');
   img.sizes = '(max-width: 700px) 100vw, 50vw';
+  // Gallery uses only verified imagery for the selected SKU. Until matching extra
+  // product views are supplied, it intentionally does not mix in unrelated photos.
+  const galleryHost = document.getElementById('productGalleryThumbs');
+  const lightbox = document.getElementById('productLightbox');
+  const lightboxImage = document.getElementById('productLightboxImage');
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('gallery-locked');
+  };
+  if (galleryHost) {
+    galleryHost.replaceChildren();
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'product-gallery-thumb is-active';
+    thumb.setAttribute('aria-label', `Основное фото: ${p.name}`);
+    const thumbImage = document.createElement('img');
+    thumbImage.src = p.image;
+    thumbImage.alt = p.imageAlt || `${p.name} — основное фото товара`;
+    thumb.append(thumbImage);
+    galleryHost.append(thumb);
+    thumb.addEventListener('click', () => {
+      img.src = p.image;
+      img.alt = p.imageAlt || `${p.name} — основное фото товара`;
+      galleryHost.querySelectorAll('button').forEach(x => x.classList.toggle('is-active', x === thumb));
+    });
+  }
+  if (lightbox && lightboxImage) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Открыть фотографию крупно');
+    const openLightbox = () => {
+      lightboxImage.src = img.currentSrc || img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('gallery-locked');
+      document.getElementById('productLightboxClose')?.focus();
+    };
+    img.addEventListener('click', openLightbox);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.id === 'productLightboxClose') closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  }
   const productInfo = productDetails[id] || productDetails.forma;
   const detailDescription = document.getElementById('detailDescription');
   if (detailDescription) detailDescription.textContent = productInfo.description;
@@ -304,6 +358,7 @@ if (form) form.addEventListener('submit', e => {
   if (!form.reportValidity()) return;
   document.getElementById('formMessage').hidden = false;
   document.getElementById('formMessage').textContent = 'Спасибо! Форма успешно проверена. Заказ принят! Мы свяжемся с вами для подтверждения.';
+  showDomaToast('Заявка оформлена. Спасибо!');
   form.reset()
 });
 const topBtn = document.getElementById('toTop');
@@ -317,4 +372,60 @@ if (topBtn) {
     top: 0,
     behavior: 'smooth'
   }))
+}
+
+// Практическое занятие №15: основы JavaScript и безопасный вывод данных.
+console.log('Практика №15: JavaScript подключён');
+console.table(product);
+
+function formatPrice(price) {
+  return `${Number(price).toLocaleString('ru-RU')} руб.`;
+}
+
+function calculateDiscount(price, discountPercent) {
+  return price * discountPercent / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = calculateDiscount(price, discountPercent);
+  return price - discountValue;
+}
+
+function getProductStatus(productData) {
+  if (productData.isAvailable) {
+    return 'В наличии';
+  }
+
+  return 'Нет в наличии';
+}
+
+function createProductSummary(productData) {
+  const finalPrice = calculateFinalPrice(
+    productData.price,
+    productData.discountPercent
+  );
+  const status = getProductStatus(productData);
+
+  return `${productData.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+const productSummary = createProductSummary(product);
+const discountValue = calculateDiscount(product.price, product.discountPercent);
+const canBuy = product.price > 0 && product.isAvailable;
+
+console.log('Цена со скидкой:', formatPrice(calculateFinalPrice(product.price, product.discountPercent)));
+console.log('Размер скидки:', formatPrice(discountValue));
+console.log('Рейтинг больше 4:', product.rating > 4);
+console.log('Товар можно купить:', canBuy);
+console.log(productSummary);
+
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+
+if (messageElement) {
+  messageElement.textContent = 'JavaScript подключён корректно.';
+}
+
+if (productOutputElement) {
+  productOutputElement.textContent = productSummary;
 }

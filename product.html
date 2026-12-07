@@ -267,7 +267,7 @@
      </span>
     </nav>
     <section class="product-detail">
-     <div class="product-detail-image">
+     <div class="product-detail-image product-gallery" id="productGallery">
       <img
   alt="Керамическая ваза Forma для оформления полки, консоли или журнального столика."
   decoding="async"
@@ -279,6 +279,7 @@
   srcset="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w"
   width="1200"
 />
+      <div class="product-gallery-thumbs" id="productGalleryThumbs" aria-label="Фотографии товара"></div>
      </div>
      <div class="product-detail-info">
       <span
@@ -533,6 +534,7 @@
     </div>
    </div>
   </footer>
+  <div class="doma-toast" id="domaToast" role="status" aria-live="polite"></div>
   <button
   aria-label="Подняться наверх"
   class="to-top sofa-lift"
@@ -549,6 +551,15 @@
     DOMA
    </span>
   </button>
+  <div class="product-lightbox" id="productLightbox" aria-hidden="true">
+   <button type="button" class="product-lightbox-close" id="productLightboxClose" aria-label="Закрыть просмотр">×</button>
+   <img src="" alt="" id="productLightboxImage">
+  </div>
+  <script
+  defer=""
+  src="js/data.js"
+>
+  </script>
   <script
   defer=""
   src="js/main.js"

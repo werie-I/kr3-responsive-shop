@@ -250,6 +250,31 @@
      </h2>
      <form id="accountForm">
       <div class="field">
+       <label for="accountName">
+        Имя
+       </label>
+       <input
+  autocomplete="name"
+  id="accountName"
+  minlength="2"
+  placeholder="Как к тебе обращаться?"
+  required
+  type="text"
+/>
+      </div>
+      <div class="field">
+       <label for="accountPhone">
+        Телефон
+       </label>
+       <input
+  autocomplete="tel"
+  id="accountPhone"
+  placeholder="+7 900 000-00-00"
+  required
+  type="tel"
+/>
+      </div>
+      <div class="field">
        <label for="accountEmail">
         Электронная почта
        </label>
@@ -462,6 +487,7 @@
     </div>
    </div>
   </footer>
+  <div class="doma-toast" id="domaToast" role="status" aria-live="polite"></div>
   <button
   aria-label="Подняться наверх"
   class="to-top sofa-lift"
@@ -478,6 +504,11 @@
     DOMA
    </span>
   </button>
+  <script
+  defer=""
+  src="js/data.js"
+>
+  </script>
   <script
   defer=""
   src="js/main.js"

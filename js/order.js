@@ -155,6 +155,12 @@
     else if (action === 'plus') cart[id] = Number(cart[id]) + 1;
     save(cart);
     render();
+    const label = action === 'remove' ? 'Товар удалён из корзины' : 'Количество в корзине обновлено';
+    if (typeof window.showDomaToast === 'function') window.showDomaToast(label);
+    else {
+      const toast = document.getElementById('domaToast');
+      if (toast) { toast.textContent = label; toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 2400); }
+    }
   });
   render();
 })();
