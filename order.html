@@ -269,13 +269,31 @@
   id="orderItems"
 >
      </div>
-     <div class="order-total-row">
-      <span>
-       Итого
-      </span>
-      <strong id="orderTotal">
-       0 ₽
-      </strong>
+     <div class="order-promo-card">
+      <div class="order-promo-copy">
+       <strong>Есть промокод?</strong>
+       <span>Введи DOMA10 и получи скидку 10% на заказ.</span>
+      </div>
+      <form class="order-promo-form" id="promoForm">
+       <label class="visually-hidden" for="promoCode">Промокод</label>
+       <input id="promoCode" name="promoCode" type="text" placeholder="Введите промокод" autocomplete="off" maxlength="20">
+       <button class="btn" type="submit" id="applyPromo">Применить</button>
+      </form>
+      <p class="order-promo-message" id="promoMessage" role="status" aria-live="polite"></p>
+     </div>
+     <div class="order-total-breakdown">
+      <div class="order-total-line">
+       <span>Сумма товаров</span>
+       <strong id="orderSubtotal">0 ₽</strong>
+      </div>
+      <div class="order-total-line order-discount-line" id="discountRow" hidden>
+       <span>Скидка по промокоду</span>
+       <strong id="orderDiscount">−0 ₽</strong>
+      </div>
+      <div class="order-total-row">
+       <span>К оплате</span>
+       <strong id="orderTotal">0 ₽</strong>
+      </div>
      </div>
      <p
   class="order-demo-note"
