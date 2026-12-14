@@ -82,8 +82,34 @@
   const list = document.getElementById('orderItems');
   if (!list) return;
   const total = document.getElementById('orderTotal');
+  const subtotalElement = document.getElementById('orderSubtotal');
+  const discountElement = document.getElementById('orderDiscount');
+  const discountRow = document.getElementById('discountRow');
+  const promoForm = document.getElementById('promoForm');
+  const promoInput = document.getElementById('promoCode');
+  const promoMessage = document.getElementById('promoMessage');
   const empty = document.getElementById('orderEmptyNote');
   const money = n => n.toLocaleString('ru-RU') + ' ₽';
+  const PROMO_CODE = 'DOMA10';
+  const PROMO_RATE = 10;
+  let appliedPromo = '';
+
+  // Загружает Go WebAssembly, чтобы расчёты на странице выполнялись функциями Go.
+  const goReady = (async () => {
+    const script = document.createElement('script');
+    script.src = 'go/wasm_exec.js';
+    document.head.append(script);
+    await new Promise((resolve, reject) => { script.onload = resolve; script.onerror = reject; });
+    const go = new Go();
+    const response = await fetch('go/doma.wasm');
+    if (!response.ok) throw new Error('Не удалось загрузить Go WebAssembly');
+    const bytes = await response.arrayBuffer();
+    const result = await WebAssembly.instantiate(bytes, go.importObject);
+    go.run(result.instance);
+    // Ждём, пока Go зарегистрирует функции в window.DomaGo.
+    while (!window.DomaGo) await new Promise(resolve => setTimeout(resolve, 10));
+    return window.DomaGo;
+  })();
   const read = () => {
     try {
       return JSON.parse(localStorage.getItem('domaCart') || '{}')
@@ -138,10 +164,67 @@
       `;
       list.append(row);
     });
-    total.textContent = money(sum);
+    const goApi = window.DomaGo;
+    const discount = appliedPromo && goApi
+      ? goApi.calculatePromoDiscount(sum, appliedPromo)
+      : 0;
+    const finalTotal = goApi
+      ? goApi.calculateFinalTotal(sum, discount)
+      : sum;
+    subtotalElement.textContent = money(sum);
+    discountElement.textContent = '−' + money(discount);
+    discountRow.hidden = discount <= 0;
+    total.textContent = money(finalTotal);
+    if (count === 0 && appliedPromo) {
+      appliedPromo = '';
+      promoInput.value = '';
+      promoMessage.textContent = '';
+    }
     empty.hidden = count > 0;
     if (!count) list.innerHTML = '<div class="order-empty-state"><span>♡</span><strong>Здесь появятся выбранные товары</strong><a href="catalog.html">Перейти в каталог ↗</a></div>';
   };
+  promoForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const enteredCode = promoInput.value.trim().toUpperCase();
+    const cart = read();
+    const hasItems = Object.values(cart).some(quantity => Number(quantity) > 0);
+
+    if (!enteredCode) {
+      appliedPromo = '';
+      promoMessage.textContent = 'Введи промокод.';
+      promoMessage.className = 'order-promo-message is-error';
+      render();
+      return;
+    }
+
+    if (!hasItems) {
+      promoMessage.textContent = 'Сначала добавь товары в корзину.';
+      promoMessage.className = 'order-promo-message is-error';
+      return;
+    }
+
+    if (enteredCode !== PROMO_CODE) {
+      appliedPromo = '';
+      promoMessage.textContent = 'Такого промокода нет. Проверь написание.';
+      promoMessage.className = 'order-promo-message is-error';
+      render();
+      return;
+    }
+
+    try {
+      await goReady;
+      appliedPromo = enteredCode;
+      promoInput.value = enteredCode;
+      promoMessage.textContent = 'Промокод применён — скидка 10% рассчитана функциями Go.';
+      promoMessage.className = 'order-promo-message is-success';
+      render();
+    } catch (error) {
+      console.error('Ошибка запуска Go:', error);
+      promoMessage.textContent = 'Не удалось запустить расчёт скидки. Проверь запуск сайта через локальный сервер.';
+      promoMessage.className = 'order-promo-message is-error';
+    }
+  });
+
   list.addEventListener('click', e => {
     const btn = e.target.closest('[data-cart-action]');
     if (!btn) return;
@@ -163,4 +246,5 @@
     }
   });
   render();
+  goReady.catch(error => console.error('Go WebAssembly не загрузился:', error));
 })();

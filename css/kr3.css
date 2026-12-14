@@ -3544,3 +3544,81 @@ body.gallery-locked { overflow:hidden; }
  .delivery-page .delivery-order-cta .btn { width:100%; justify-content:center; }
  .delivery-faq-list summary { font-size:14px; }
 }
+
+
+.order-promo-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+    align-items: center;
+    gap: 12px 24px;
+    margin: 8px 0 4px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+}
+.order-promo-copy {
+    display: grid;
+    gap: 5px;
+}
+.order-promo-copy strong { font-size: 15px; }
+.order-promo-copy span { color: var(--muted); font-size: 12px; }
+.order-promo-form { display: flex; gap: 8px; }
+.order-promo-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+}
+.order-promo-form .btn { white-space: nowrap; cursor: pointer; }
+.order-promo-message {
+    grid-column: 1 / -1;
+    min-height: 0;
+    margin: 0;
+    font-size: 12px;
+}
+.order-promo-message:empty { display: none; }
+.order-promo-message.is-error { color: #a33d32; }
+.order-promo-message.is-success { color: #47733c; }
+.order-total-breakdown {
+    display: grid;
+    gap: 8px;
+    max-width: 430px;
+    margin-left: auto;
+    padding: 14px 4px 22px;
+}
+.order-total-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.order-total-line strong { color: var(--ink); }
+.order-discount-line strong { color: #47733c; }
+.order-total-breakdown .order-total-row {
+    padding: 10px 0 0;
+    border-top: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+    .order-promo-card { grid-template-columns: 1fr; padding: 17px; }
+    .order-promo-form { flex-wrap: wrap; }
+    .order-promo-form .btn { width: 100%; }
+    .order-total-breakdown { width: 100%; }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

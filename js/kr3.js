@@ -548,7 +548,8 @@
       if (mode === 'name') visible.sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || '', 'ru'));
       const all = $$('.product-card', catalogGrid);
       all.forEach(c => {
-        c.hidden = !visible.includes(c)
+        c.dataset.kr5FilteredOut = String(!visible.includes(c));
+        c.hidden = !visible.includes(c);
       });
       visible.forEach(c => catalogGrid.append(c));
       if (count) count.textContent = `Найдено: ${visible.length}`;
