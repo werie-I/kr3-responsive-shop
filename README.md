@@ -127,36 +127,3 @@ GOOS=js GOARCH=wasm go build -o go/doma.wasm go/main.go
 Все новые функции реализованы на чистом JavaScript без React и Vue. Калькулятор доставки и отслеживание заказа демонстрационные и не подключены к реальной службе доставки или серверной базе данных.
 
 Для проверки открой сайт через локальный сервер или GitHub Pages. Основные новые данные хранятся в `localStorage` под ключами `domaCompare`, `domaRecentlyViewed` и `domaReviews`.
-
-## Миграция KR-5 на React
-
-В проект добавлены React 19 и Vite. Для запуска из корневой папки:
-
-```bash
-npm install
-npm run dev
-```
-
-Для production-сборки:
-
-```bash
-npm run build
-```
-
-Точка входа React: `src/main.jsx`. В каждой HTML-странице подключены контейнер `<div id="kr5-react-root"></div>` и модуль `./src/main.jsx`.
-
-Код React разделён по файлам, чтобы каждую функцию можно было отдельно показать и объяснить на защите:
-
-- `src/main.jsx` — подключение React DOM и запуск приложения.
-- `src/App.jsx` — определение текущей HTML-страницы и вывод нужных компонентов.
-- `src/components/Compare.jsx` — функция 1: сравнение товаров.
-- `src/components/RecentlyViewed.jsx` — функция 2: недавно просмотренные товары.
-- `src/components/QuickView.jsx` — функция 3: быстрое модальное окно просмотра.
-- `src/components/ProductFeatures.jsx` — функции 2, 4 и 6: запись истории товара, выбор варианта и отзывы с оценками.
-- `src/components/DeliveryCalculator.jsx` — функция 5: калькулятор доставки.
-- `src/components/Pagination.jsx` — функция 7: пагинация каталога.
-- `src/components/OrderTracking.jsx` — функция 8: демонстрационное отслеживание заказа.
-- `src/components/CatalogFeatures.jsx` — сборка функций каталога и подключение кнопок к карточкам.
-- `src/utils/storage.js` — общие функции LocalStorage, форматирования цены и уведомлений.
-
-Восемь функций KR-5 реализованы React-компонентами и React Hooks (`useState`, `useEffect`). Старый `js/kr5.js` не подключается. Остальная ранее существовавшая логика сайта (корзина, избранное, оформление заказа и т. п.) сохранена в `js/main.js`, `js/kr3.js` и `js/order.js` для обратной совместимости; это не часть восьми новых KR-5 функций.
